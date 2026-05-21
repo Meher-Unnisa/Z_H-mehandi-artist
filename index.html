@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Z_H Mehandi Arts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --maroon: #6B1A1A;
+      --gold: #C8971A;
+      --gold-light: #E8B84B;
+      --cream: #FDF6EC;
+      --warm-white: #FAF3E8;
+      --dark: #1A0A0A;
+      --text: #3D1C1C;
+      --accent: #9B3A3A;
+      --border: rgba(200,151,26,0.4);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Raleway',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+    /* HEADER */
+    header { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(26,10,10,0.96); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .header-inner { max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:72px; }
+    .logo-main { font-family:'Cinzel Decorative',serif; font-size:1.3rem; color:var(--gold-light); letter-spacing:2px; text-shadow:0 0 20px rgba(200,151,26,0.4); }
+    .logo-sub { font-family:'Raleway',sans-serif; font-size:0.6rem; color:rgba(232,184,75,0.6); letter-spacing:5px; text-transform:uppercase; margin-top:3px; display:block; }
+    nav { display:flex; gap:2.5rem; align-items:center; }
+    nav a { font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; color:rgba(253,246,236,0.75); text-decoration:none; transition:color 0.3s; position:relative; }
+    nav a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold-light); transition:width 0.3s; }
+    nav a:hover { color:var(--gold-light); }
+    nav a:hover::after { width:100%; }
+
+    /* HERO */
+    .hero { min-height:100vh; background:linear-gradient(160deg,#1A0A0A 0%,#3D0E0E 40%,#6B1A1A 100%); display:flex; align-items:center; justify-content:center; text-align:center; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; inset:0; background-image:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(200,151,26,0.03) 60px,rgba(200,151,26,0.03) 61px),repeating-linear-gradient(-45deg,transparent,transparent 60px,rgba(200,151,26,0.03) 60px,rgba(200,151,26,0.03) 61px); }
+    .hero-ornament { position:absolute; font-size:28rem; color:rgba(200,151,26,0.04); font-family:'Cormorant Garamond',serif; line-height:1; pointer-events:none; top:50%; left:50%; transform:translate(-50%,-50%); }
+    .corner { position:absolute; color:rgba(200,151,26,0.18); font-size:3rem; }
+    .corner.tl { top:120px; left:40px; transform:rotate(-45deg); }
+    .corner.tr { top:120px; right:40px; transform:rotate(45deg); }
+    .corner.bl { bottom:40px; left:40px; transform:rotate(225deg); }
+    .corner.br { bottom:40px; right:40px; transform:rotate(135deg); }
+    .hero-content { position:relative; z-index:2; }
+    .hero-tag { display:inline-block; font-size:0.7rem; letter-spacing:6px; text-transform:uppercase; color:var(--gold); border:1px solid rgba(200,151,26,0.4); padding:6px 20px; margin-bottom:2rem; animation:fadeDown 1s ease both; }
+    .hero h1 { font-family:'Cinzel Decorative',serif; font-size:clamp(2.2rem,6vw,5rem); color:var(--cream); line-height:1.15; margin-bottom:0.4rem; animation:fadeDown 1s 0.2s ease both; }
+    .hero h1 span { color:var(--gold-light); text-shadow:0 0 40px rgba(232,184,75,0.5); }
+    .hero-divider { display:flex; align-items:center; justify-content:center; gap:1rem; margin:1.5rem 0; animation:fadeDown 1s 0.4s ease both; }
+    .hero-divider span { width:80px; height:1px; background:linear-gradient(to right,transparent,var(--gold)); }
+    .hero-divider span:last-child { background:linear-gradient(to left,transparent,var(--gold)); }
+    .hero-divider i { color:var(--gold); font-size:0.9rem; }
+    .hero p { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-style:italic; color:rgba(253,246,236,0.7); margin-bottom:2.5rem; animation:fadeDown 1s 0.5s ease both; }
+    .hero-btns { display:flex; gap:1rem; justify-content:center; animation:fadeDown 1s 0.7s ease both; }
+    .btn-primary { background:var(--gold); color:var(--dark); font-family:'Raleway',sans-serif; font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; font-weight:600; padding:14px 32px; text-decoration:none; border:none; cursor:pointer; transition:all 0.3s; }
+    .btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,151,26,0.4); }
+    .btn-outline { background:transparent; color:var(--cream); font-family:'Raleway',sans-serif; font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; font-weight:600; padding:14px 32px; text-decoration:none; border:1px solid rgba(253,246,236,0.4); cursor:pointer; transition:all 0.3s; }
+    .btn-outline:hover { border-color:var(--gold); color:var(--gold-light); transform:translateY(-2px); }
+
+    /* SECTIONS */
+    .section-header { text-align:center; margin-bottom:4rem; }
+    .section-tag { font-size:0.65rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:0.75rem; }
+    .section-title { font-family:'Cinzel Decorative',serif; font-size:clamp(1.6rem,3.5vw,2.8rem); color:var(--maroon); margin-bottom:1rem; }
+    .ornament-line { display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-top:1rem; }
+    .ornament-line::before,.ornament-line::after { content:''; width:60px; height:1px; background:linear-gradient(to right,transparent,var(--gold)); }
+    .ornament-line::after { background:linear-gradient(to left,transparent,var(--gold)); }
+    .ornament-line i { color:var(--gold); font-size:0.8rem; }
+
+    /* DESIGNS */
+    .designs { padding:7rem 2rem; background:var(--warm-white); }
+    .designs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; max-width:1280px; margin:0 auto; }
+    .design-card { background:#fff; border:1px solid rgba(200,151,26,0.15); overflow:hidden; position:relative; cursor:pointer; transition:all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); box-shadow:0 4px 20px rgba(107,26,26,0.06); }
+    .design-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(107,26,26,0.18); border-color:rgba(200,151,26,0.5); }
+    .card-img-wrap { overflow:hidden; position:relative; }
+    .card-img { width:100%; height:280px; object-fit:cover; display:block; transition:transform 0.6s ease; }
+    .design-card:hover .card-img { transform:scale(1.06); }
+    .card-badge { position:absolute; top:1rem; right:1rem; background:var(--gold); color:var(--dark); font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 10px; }
+    .card-body { padding:1.4rem 1.6rem 1.8rem; border-top:2px solid var(--gold); }
+    .card-name { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; color:var(--maroon); margin-bottom:0.4rem; }
+    .card-desc { font-size:0.8rem; color:#888; letter-spacing:0.5px; line-height:1.6; }
+
+    /* ABOUT BAND */
+    .about-band { background:linear-gradient(135deg,var(--maroon) 0%,#4A0F0F 100%); padding:6rem 2rem; text-align:center; position:relative; overflow:hidden; }
+    .about-band::before { content:'✦'; position:absolute; font-size:30rem; color:rgba(255,255,255,0.02); top:50%; left:50%; transform:translate(-50%,-50%); }
+    .about-band .section-title { color:var(--gold-light); }
+    .about-band .section-tag { color:rgba(232,184,75,0.7); }
+    .about-band .ornament-line i { color:var(--gold-light); }
+    .about-text { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:rgba(253,246,236,0.8); max-width:700px; margin:1.5rem auto 0; line-height:1.9; }
+    .stats { display:flex; justify-content:center; gap:4rem; margin-top:3rem; flex-wrap:wrap; }
+    .stat { text-align:center; }
+    .stat-num { font-family:'Cinzel Decorative',serif; font-size:2.2rem; color:var(--gold-light); display:block; }
+    .stat-label { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:rgba(253,246,236,0.5); margin-top:4px; }
+
+    /* SERVICES */
+    .services { padding:7rem 2rem; background:var(--cream); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .service-card { text-align:center; padding:2.5rem 1.5rem; border:1px solid rgba(200,151,26,0.2); background:#fff; transition:all 0.35s; position:relative; overflow:hidden; }
+    .service-card::before { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--gold); transform:scaleX(0); transition:transform 0.35s; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(107,26,26,0.12); }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-icon { width:64px; height:64px; background:linear-gradient(135deg,#FFF7E8,#FFF0D0); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.2rem; font-size:1.5rem; color:var(--gold); border:2px solid rgba(200,151,26,0.25); }
+    .service-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--maroon); margin-bottom:0.5rem; }
+    .service-desc { font-size:0.78rem; color:#999; line-height:1.65; }
+
+    /* CONTACT */
+    .contact { padding:7rem 2rem; background:var(--warm-white); }
+    .contact-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .contact-info h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--maroon); margin-bottom:0.75rem; }
+    .contact-info p { font-size:0.88rem; color:#888; line-height:1.8; margin-bottom:2.5rem; }
+    .social-links { display:flex; flex-direction:column; gap:1rem; }
+    .social-link { display:flex; align-items:center; gap:1rem; padding:1rem 1.2rem; background:#fff; border:1px solid rgba(200,151,26,0.18); text-decoration:none; color:var(--text); transition:all 0.3s; position:relative; overflow:hidden; }
+    .social-link::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; transition:width 0.3s; }
+    .social-link.instagram::before { background:linear-gradient(180deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .social-link.youtube::before { background:#FF0000; }
+    .social-link.whatsapp::before { background:#25D366; }
+    .social-link.gmail::before { background:#EA4335; }
+    .social-link:hover { transform:translateX(6px); box-shadow:0 6px 20px rgba(0,0,0,0.08); border-color:rgba(200,151,26,0.4); }
+    .social-icon { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .instagram .social-icon { background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
+    .youtube .social-icon { background:#FF0000; color:#fff; }
+    .whatsapp .social-icon { background:#25D366; color:#fff; }
+    .gmail .social-icon { background:#EA4335; color:#fff; }
+    .social-details { flex:1; }
+    .social-platform { font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:#bbb; margin-bottom:2px; }
+    .social-handle { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:600; color:var(--maroon); }
+    .social-arrow { color:var(--gold); font-size:0.8rem; opacity:0; transition:opacity 0.3s,transform 0.3s; }
+    .social-link:hover .social-arrow { opacity:1; transform:translateX(4px); }
+
+    /* BOOKING CARD */
+    .booking-card { background:var(--maroon); padding:2.5rem; color:var(--cream); position:relative; overflow:hidden; }
+    .booking-card::before { content:'✿'; position:absolute; font-size:12rem; color:rgba(255,255,255,0.04); bottom:-40px; right:-20px; }
+    .booking-card h3 { font-family:'Cinzel Decorative',serif; font-size:1.4rem; color:var(--gold-light); margin-bottom:1rem; }
+    .booking-card p { font-size:0.85rem; color:rgba(253,246,236,0.65); line-height:1.8; margin-bottom:2rem; }
+    .contact-item { display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; }
+    .contact-item i { color:var(--gold); font-size:1rem; width:20px; text-align:center; }
+    .contact-item span { font-size:0.85rem; color:rgba(253,246,236,0.8); }
+    .book-btn { display:inline-flex; align-items:center; gap:0.75rem; background:var(--gold); color:var(--dark); font-family:'Raleway',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:14px 28px; text-decoration:none; margin-top:1.5rem; transition:all 0.3s; border:none; cursor:pointer; }
+    .book-btn:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,151,26,0.4); }
+
+    /* FOOTER */
+    footer { background:var(--dark); padding:3.5rem 2rem 2rem; border-top:1px solid rgba(200,151,26,0.2); }
+    .footer-inner { max-width:1280px; margin:0 auto; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .footer-brand p { font-size:0.8rem; color:rgba(253,246,236,0.4); line-height:1.8; max-width:280px; margin-top:1rem; }
+    .footer-col h4 { font-family:'Raleway',sans-serif; font-size:0.65rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:0.65rem; }
+    .footer-col ul li a { font-size:0.82rem; color:rgba(253,246,236,0.45); text-decoration:none; transition:color 0.3s; }
+    .footer-col ul li a:hover { color:var(--gold-light); }
+    .footer-socials { display:flex; gap:0.75rem; margin-top:1.5rem; }
+    .footer-social-btn { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:0.9rem; text-decoration:none; transition:all 0.3s; }
+    .footer-social-btn.ig { color:#e1306c; }
+    .footer-social-btn.yt { color:#FF0000; }
+    .footer-social-btn.wa { color:#25D366; }
+    .footer-social-btn.gm { color:#EA4335; }
+    .footer-social-btn:hover { transform:translateY(-3px); background:rgba(200,151,26,0.15); border-color:rgba(200,151,26,0.3); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { font-size:0.72rem; color:rgba(253,246,236,0.25); letter-spacing:1px; }
+    .footer-bottom p span { color:var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    .fade-in { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* SCROLL TOP */
+    .scroll-top { position:fixed; bottom:2rem; right:2rem; width:44px; height:44px; background:var(--gold); color:var(--dark); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.9rem; opacity:0; visibility:hidden; transition:all 0.3s; z-index:999; }
+    .scroll-top.show { opacity:1; visibility:visible; }
+    .scroll-top:hover { background:var(--gold-light); transform:translateY(-3px); }
+
+    @media(max-width:900px){.contact-inner{grid-template-columns:1fr;gap:3rem}.footer-top{grid-template-columns:1fr 1fr}}
+    @media(max-width:680px){nav{display:none}.footer-top{grid-template-columns:1fr}.stats{gap:2.5rem}.corner{font-size:2rem}}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-main">Z_H Mehandi Artist</span>
+      <span class="logo-sub">Traditional · Bridal · Artistic</span>
+    </div>
+    <nav>
+      <a href="#designs">Designs</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ornament">✦</div>
+  <div class="corner tl"><i class="fa-solid fa-seedling"></i></div>
+  <div class="corner tr"><i class="fa-solid fa-seedling"></i></div>
+  <div class="corner bl"><i class="fa-solid fa-seedling"></i></div>
+  <div class="corner br"><i class="fa-solid fa-seedling"></i></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Est. 2020 · Premium Mehandi Studio ✦</div>
+    <h1>Z_H<br><span>Mehandi Arts</span></h1>
+    <div class="hero-divider">
+      <span></span><i class="fa-solid fa-leaf"></i><span></span>
+    </div>
+    <p>Where tradition meets artistry — crafting timeless henna stories</p>
+    <div class="hero-btns">
+      <a href="#designs" class="btn-primary">Explore Designs</a>
+      <a href="#contact" class="btn-outline">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGNS -->
+<section class="designs" id="designs">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Our Collection ✦</span>
+    <h2 class="section-title">Signature Designs</h2>
+    <div class="ornament-line"><i class="fa-solid fa-star-and-crescent"></i></div>
+  </div>
+  <div class="designs-grid">
+
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="full bridal mehandi design.jpeg" alt="Bridal Full Hand" class="card-img"/>
+        <div class="card-badge">🔥 Popular</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Bridal Full Hand</div>
+        <div class="card-desc">Exquisite full-hand bridal design with intricate floral patterns and hidden groom name.</div>
+      </div>
+    </div>
+
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="arabic mehandi design.jpeg" alt="Arabic Mehandi Design" class="card-img"/>
+        <div class="card-badge">✨ Trending</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Arabic Mehandi Design</div>
+        <div class="card-desc"> Arabic motifs with roses and leaves — elegant and modern at once.</div>
+      </div>
+    </div>
+     <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="bridal.jpeg" alt="Bridal Mehandi Design" class="card-img"/>
+        <div class="card-badge">✨ Trending</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Bridal Mehandi Design</div>
+        <div class="card-desc"> Elegant bridal design with intricate patterns.</div>
+      </div>
+    </div>
+
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="khasees full bridal mehandi design.jpeg" alt="khasees full bridal mehandi design" class="card-img"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Khasees Full Bridal</div>
+        <div class="card-desc">Traditional khasees design with intricate patterns for full bridal hands.</div>
+      </div>
+    </div>
+<div class="card-body">
+        <div class="card-name"></div>
+        <div class="card-desc"></div>
+      </div>
+    </div>
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="mandala mehandi design.jpeg" alt="mandala mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Mandala mehandi design</div>
+        <div class="card-desc">Majestic Mughal-inspired mandala art combining geometry and floral elements.</div>
+      </div>
+    </div>
+
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="doha .jpeg" alt="Doha mehandi design" class="card-img"/>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Doha mehandi design</div>
+        <div class="card-desc">Doha mehandi design.</div>
+      </div>
+    </div>
+
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="full bridal mehandi design.jpeg" alt=" full bridal mehandi design" class="card-img"/>
+        <div class="card-badge">💎 New</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">bridal Mehandi design</div>
+        <div class="card-desc">bridal  mehandi designs that sparkle for your special occasion.</div>
+      </div>
+    </div>
+  </div>
+  <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="khafif full mehandi design.jpeg" alt="khafif mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Khafif Full Mehandi Design</div>
+        <div class="card-desc">Lightweight and elegant khafif design for full bridal hands.</div>
+      </div>
+    </div>
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="basic leg mehandi design.jpeg" alt="basic leg mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Basic Leg Mehandi Design</div>
+        <div class="card-desc">Simple and elegant leg design for a subtle bridal look.</div>
+      </div>
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="leg full bridal mehandi design.jpeg" alt="leg full bridal mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Leg Full Bridal Mehandi Design</div>
+        <div class="card-desc">Elegant leg design for full bridal looks.</div>
+      </div>
+
+    </div>
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="simple leg mehandi design.jpeg" alt="simple leg mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Simple Leg Mehandi Design</div>
+        <div class="card-desc">Simple and elegant leg design for a subtle bridal look.</div>
+      </div>
+    </div>
+    <div class="design-card fade-in">
+      <div class="card-img-wrap">
+        <img src="bridal leg mehandi design.jpeg" alt="bridal leg mehandi design" class="card-img"/>
+        <div class="card-badge">🌟 Premium</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name"> Bridal Leg Mehandi Design</div>
+        <div class="card-desc">Elegant bridal leg design for a stunning look.</div>
+      </div>
+    </div>
+
+</section>
+
+<!-- ABOUT BAND -->
+<section class="about-band">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Our Story ✦</span>
+    <h2 class="section-title">Crafted with Love</h2>
+    <div class="ornament-line"><i class="fa-solid fa-heart"></i></div>
+    <p class="about-text">At Z_H Mehandi Arts, every stroke tells a story. We blend ancient henna traditions with contemporary artistry to create breathtaking designs for brides, festivals, and every celebration in between. Each design is handcrafted with pure organic henna and unwavering passion.</p>
+  </div>
+  <div class="stats fade-in">
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Brides</span></div>
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Design Styles</span></div>
+    <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Rated Studio</span></div>
+    <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Years Experience</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ What We Offer ✦</span>
+    <h2 class="section-title">Our Services</h2>
+    <div class="ornament-line"><i class="fa-solid fa-gem"></i></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon"><i class="fa-solid fa-ring"></i></div>
+      <div class="service-name">Bridal Mehandi</div>
+      <div class="service-desc">Full bridal packages with both hands, feet &amp; special motifs for your big day.</div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon"><i class="fa-solid fa-star-and-crescent"></i></div>
+      <div class="service-name">Festival Mehandi</div>
+      <div class="service-desc">Beautiful designs for Eid, Diwali, Teej &amp; all your festive celebrations.</div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon"><i class="fa-solid fa-user-group"></i></div>
+      <div class="service-name">Group Booking</div>
+      <div class="service-desc">Special rates for mehndi nights, family functions, and large group bookings.</div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+      <div class="service-name">Home Service</div>
+      <div class="service-desc">We come to your doorstep — comfortable &amp; convenient home mehandi sessions.</div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div class="service-name">Glitter &amp; White</div>
+      <div class="service-desc">Modern glitter mehandi and white henna designs for parties &amp; photo shoots.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header fade-in">
+    <span class="section-tag">✦ Get In Touch ✦</span>
+    <h2 class="section-title">Contact &amp; Follow Us</h2>
+    <div class="ornament-line"><i class="fa-solid fa-paper-plane"></i></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <h3>Connect With Z_H Mehandi Artist</h3>
+      <p>Follow us on social media for daily design inspiration, tutorials, and behind-the-scenes moments. DM us to book your appointment!</p>
+      <div class="social-links">
+
+        <a href="https://www.instagram.com/zh_mehendiartist" target="_blank" class="social-link instagram">
+          <div class="social-icon"><i class="fa-brands fa-instagram"></i></div>
+          <div class="social-details">
+            <div class="social-platform">Instagram</div>
+            <div class="social-handle">@zh_mehandi_artist</div>
+          </div>
+          <i class="fa-solid fa-arrow-right social-arrow"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@zh_mehandi_arts" target="_blank" class="social-link youtube">
+          <div class="social-icon"><i class="fa-brands fa-youtube"></i></div>
+          <div class="social-details">
+            <div class="social-platform">YouTube</div>
+            <div class="social-handle">Z_H Mehandi Artist</div>
+          </div>
+          <i class="fa-solid fa-arrow-right social-arrow"></i>
+        </a>
+
+        <a href="https://wa.me/7674896636" target="_blank" class="social-link whatsapp">
+          <div class="social-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="social-details">
+            <div class="social-platform">WhatsApp</div>
+            <div class="social-handle">+91 7674896636</div>
+          </div>
+          <i class="fa-solid fa-arrow-right social-arrow"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="booking-card fade-in">
+      <h3>Book Your Session</h3>
+      <p>Ready to adorn your hands with beautiful mehandi? Get in touch and let's create something magical together.</p>
+      <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Available for Home Visits · Telangana</span></div>
+      <div class="contact-item"><i class="fa-solid fa-clock"></i><span>Mon – Sun · 9:00 AM – 8:00 PM</span></div>
+      <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+91 7674896636 </span></div>
+    
+      <a href="https://wa.me/7674896636" target="_blank" class="book-btn">
+        <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-main">Z_H Mehandi Artist</span>
+        <span class="logo-sub">Traditional · Bridal · Artistic</span>
+        <p>Where every design is a celebration of beauty, culture, and the artistry of henna.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/zh_mehendiartist" target="_blank" class="footer-social-btn ig"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@zh_mehendiartist" target="_blank" class="footer-social-btn yt"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://wa.me/7674896636" target="_blank" class="footer-social-btn wa"><i class="fa-brands fa-whatsapp"></i></a>
+          
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#designs">Our Designs</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="https://www.instagram.com/zh_mehendiartist" target="_blank">Instagram Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Bridal Mehandi</a></li>
+          <li><a href="#">Festival Designs</a></li>
+          <li><a href="#">Home Service</a></li>
+          <li><a href="#">Group Bookings</a></li>
+          <li><a href="#">Glitter Mehandi</a></li>
+          <li><a href="#">Arabic Mehandi</a></li>
+<li><a href="#">Rajasthani Mehandi</a></li>
+<li><a href="#">Portrait Mehandi</a></li>
+<li><a href="#">Birthday Designs</a></li>
+<li><a href="#">Corporate Events</a></li>
+<li><a href="#">3D Mehandi</a></li>
+<li><a href="#">Mandala Designs</a></li>
+<li><a href="#">VIP Bookings</a></li>
+<li><a href="#">Couple Specials</a></li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Z_H Mehandi Artist</span>. All rights reserved.</p>
+      <p>Made with <span>♥</span> for the love of Mehandi</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    document.querySelector('.scroll-top').classList.toggle('show', window.scrollY > 500);
+  });
+</script>
+</body>
+</html>
